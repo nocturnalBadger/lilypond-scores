@@ -15,6 +15,7 @@ global = {
   \key f \minor
   \accidentalStyle default
   \tempo 4 = 125
+  \numericTimeSignature
 }
 
 
