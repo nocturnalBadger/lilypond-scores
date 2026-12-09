@@ -35,8 +35,13 @@ midiFriendlyPickup = {
 
 
 main = {
-  bes2 des'4 | c'2 d'4 | ees' d' c' | bes2 g4 |
-  des' c' bes | c'2 aes4 | f aes f | c' g c' | bes f bes | f2 f4 |
+  \time 3/4
+  \partial 4
+  f |
+  %bes2 des'4 | c'2 d'4 | ees' d' c' | bes2 g4 |
+  %des' c' bes | c'2 aes4 | f aes f | c' g c' | bes f bes | f2 f4 |
+  
+  
   bes2 des'4 | c'2 d'4 | ees' d' c'8 d'16 c' | bes2 g4 |
   des' c' bes | c'2 aes4 | f8 g aes4 f | c' g  c' | bes f bes |
   
@@ -70,29 +75,56 @@ main = {
 
 }
 
+counterpoint = {
+  \time 3/4
+  \partial 4
+  %r4 |
+  %R2.*9 |
+  bes4 | 
+  des'4. c'8 bes4 |
+  a4. bes8 c'4 |
+  f2 c'4 | bes2 bes4 |
+  des'4 c' bes | as8 g f g aes4 |
+  f8 as f g f4 | g2 bes4 | bes2. | c'2 r2 | 
+  
+   
+}
+
 music = {
-  \global
-  \pickup
-  \main
+  <<
+  \new Staff = "Recorder" {
+    \set Staff.instrumentName = "Sopranino"
+    \set Staff.shortInstrumentName = "sop."
+    \new Voice = "Recorder"  {
+      \transpose c c' {
+      \global
+      \main
+      }
+    }
+  }
+  \new Staff = "Oboe" {
+   \set Staff.instrumentName = "Oboe"
+   \new Voice = "Oboe" {
+       \global
+       \counterpoint 
+   }
+  }
+  >>
 }
 
-midiMusic = {
-  \global
-  \midiFriendlyPickup
-  \main
-}
 
-\score {
+\score { 
   \music
   \layout {
+    
     \context {
-      \Staff \RemoveEmptyStaves
+      \Staff \RemoveAllEmptyStaves
     }
   }
 }
 
 % Second score block with unfolded repeats so that they render in midi
 \score {
-  \unfoldRepeats {  \midiMusic }
+  \unfoldRepeats { \music }
   \midi {}
 }
